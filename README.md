@@ -24,7 +24,7 @@
 ## 30 秒开始
 
 ```bash
-npx skills add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
+npx skills@latest add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
 ```
 
 也可以直接把这段话发给有 shell 权限的 AI Agent:
@@ -160,8 +160,17 @@ Live Photo 在这个 Skill 里的定位是"把用户提供的视频装进社交�
 ### 方式一:一行命令安装(推荐)
 
 ```bash
-npx skills add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
+npx skills@latest add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
 ```
+
+装完请验证子目录齐全(`references/`、`assets/`、`scripts/` 缺一不可,SKILL.md 里有 40 多处引用指向它们)。以 Claude Code 项目级安装为例:
+
+```bash
+ls .claude/skills/guizang-social-card-skill/
+# 应能看到 SKILL.md、references/、assets/、scripts/ 等
+```
+
+如果装完只有 `SKILL.md` 一个文件,说明用到了旧版 `skills` CLI(已知 1.5.15 有此问题,见 Issue #9)。删掉该目录后用上面的 `npx skills@latest` 命令重装,或改用下面的 git clone 方式。注意:旧版 CLI 下不要用 `skills update` 更新本 skill,它会先删除再只装回 SKILL.md。
 
 ### 方式二:把下面这段话直接发给 AI
 
@@ -352,7 +361,7 @@ guizang-social-card-skill/
 v0.12 起把"种子模板与 components.md 表格保持一致"做成了硬规则。如果还是出现违规,大概率是 seed template 默认值与 `references/style-system.md` 不一致——开 Issue 给我们。
 
 **怎么更新到最新版?**
-重新运行安装命令,或在本地 skill 目录执行 `git pull`。
+重新运行上面的安装命令(注意带 `@latest`),或在本地 skill 目录执行 `git pull`。不要用旧版 `skills` CLI 的 `skills update` 更新,原因见安装一节的说明(Issue #9)。
 
 **支持英文图文吗?**
 支持。Editorial 的 Playfair Display + Noto Serif、Swiss 的 Inter + Helvetica 都同时覆盖中英文。版式骨架未做语言绑定。
