@@ -24,7 +24,7 @@ Two visual systems share one workflow:
 ## 30-second start
 
 ```bash
-npx skills add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
+npx skills@latest add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
 ```
 
 Or paste this to an AI agent with shell access:
@@ -160,8 +160,17 @@ Tiered by "circle of competence" — see [`references/category-cookbook.md`](./r
 ### Option 1: One-line install (recommended)
 
 ```bash
-npx skills add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
+npx skills@latest add https://github.com/op7418/guizang-social-card-skill --skill guizang-social-card-skill
 ```
+
+After installing, verify the subdirectories are present (`references/`, `assets/`, and `scripts/` are all required — SKILL.md references them 40+ times). For a project-level Claude Code install:
+
+```bash
+ls .claude/skills/guizang-social-card-skill/
+# should list SKILL.md, references/, assets/, scripts/, ...
+```
+
+If only `SKILL.md` was installed, you hit an old `skills` CLI (known in 1.5.15, see issue #9). Delete that directory and reinstall with the `npx skills@latest` command above, or use the git clone option below. Note: do not update this skill with `skills update` on an old CLI — it deletes first and reinstalls only SKILL.md.
 
 ### Option 2: Paste this to an AI
 
@@ -353,7 +362,7 @@ Yes. Plan for `5s` on Xiaohongshu and `3s` inside WeChat Official Account articl
 Since v0.12 the rule "seed templates and components.md table stay in sync" is a hard constraint. If a violation slips through, it's almost always seed-template defaults diverging from `references/style-system.md` — open an issue.
 
 **How do I update?**
-Re-run the install command, or `git pull` in your local skill directory.
+Re-run the install command above (note `@latest`), or `git pull` in your local skill directory. Do not update with `skills update` on an old `skills` CLI — see the install section (issue #9).
 
 **Does it support English content?**
 Yes. Editorial's Playfair Display + Noto Serif and Swiss's Inter + Helvetica all cover Chinese and English. Layout skeletons are language-agnostic.
